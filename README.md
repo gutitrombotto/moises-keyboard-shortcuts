@@ -36,7 +36,7 @@ Load `./.output/chrome-mv3` as an unpacked extension in `chrome://extensions` (D
 
 ## Privacy
 
-The extension collects **nothing** and makes **zero network requests**. It runs only on the two Moises player domains and clicks the same buttons you would. See [`PRIVACY.md`](./PRIVACY.md).
+The extension collects no personal data. It runs only on the two Moises player domains and clicks the same buttons you would. It sends anonymous usage events to Google Analytics 4 (which shortcuts work or fail, never songs or URLs), and a switch in the popup turns them off. See [`PRIVACY.md`](./PRIVACY.md).
 
 ## Adding more shortcuts
 

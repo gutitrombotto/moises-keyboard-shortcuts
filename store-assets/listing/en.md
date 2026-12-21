@@ -40,7 +40,7 @@ SMART AND SAFE
 
 PRIVATE BY DESIGN
 
-No data collected, ever. The extension makes zero network requests — it runs entirely in your browser, only on the Moises player, and simply clicks the same buttons you would.
+No personal data, ever. The extension runs only on the Moises player and simply clicks the same buttons you would. It sends anonymous usage stats (which shortcuts work or fail, never your songs) so we know what to improve — one switch in the popup turns them off.
 
 REQUIREMENTS
 

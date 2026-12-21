@@ -40,7 +40,7 @@
     "description": "Footer link to the feedback form."
   },
   "popupPrivacy": {
-    "message": "0 data · 0 requests",
+    "message": "Anonymous stats only",
     "description": "Footer privacy microcopy."
   },
   "errTrackNotFound": {
@@ -118,5 +118,9 @@
   "cheatsheetReopen": {
     "message": "Show the keyboard shortcuts again",
     "description": "Accessible name of the small launcher left in the player after the card is minimised; clicking it brings the card back."
+  },
+  "popupTelemetry": {
+    "message": "Anonymous usage stats",
+    "description": "Toggle in the popup footer: sends anonymous usage events (which shortcuts work or fail) to improve the extension."
   }
 }

@@ -23,6 +23,7 @@ import { log, logError } from '@/lib/logger';
 import { retryUntil } from '@/lib/retry';
 import { isPlayerSurface } from '@/lib/urls';
 import { recordUse } from '@/lib/review';
+import { track } from '@/lib/telemetry/client';
 import { showActionToast, showDiagnosticToast } from '@/lib/toast';
 
 // Every failure path reports the same way: what broke, plus the labels this
@@ -55,7 +56,27 @@ async function reportControlsUnavailable(): Promise<void> {
   }
 
   logError('Player frame exposes no recognizable track controls');
+  track({ name: 'shortcut_failed', params: { reason: 'no_controls' } });
   reportFailure(msg('errNoControls'));
+}
+
+// Reported once per page load, and only where a player is expected, so the
+// count reads as "player sessions" and tells the two players apart.
+async function reportPlayerDetected(): Promise<void> {
+  if (!isPlayerSurface(location.hostname, location.pathname)) {
+    return;
+  }
+  const found = await retryUntil(
+    () => (hasTrackControls(document) ? true : null),
+    PROBE_ATTEMPTS,
+    PROBE_DELAY_MS,
+  );
+  if (found != null) {
+    track({
+      name: 'player_detected',
+      params: { player: location.hostname === 'studio1.moises.ai' ? 'iframe' : 'play' },
+    });
+  }
 }
 
 async function toggleTrackAction(trackName: string, action: TrackAction): Promise<void> {
@@ -66,6 +87,7 @@ async function toggleTrackAction(trackName: string, action: TrackAction): Promis
   );
   if (textNode == null) {
     logError(`Track "${trackName}" not found after retries`);
+    track({ name: 'shortcut_failed', params: { reason: 'track_not_found' } });
     reportFailure(`${trackName}: ${msg('errTrackNotFound')}`);
     return;
   }
@@ -73,6 +95,7 @@ async function toggleTrackAction(trackName: string, action: TrackAction): Promis
   const container = await retryUntil(() => findTrackContainer(textNode), RETRY_ATTEMPTS, RETRY_DELAY_MS);
   if (container == null) {
     logError(`Could not find track container for "${trackName}"`);
+    track({ name: 'shortcut_failed', params: { reason: 'container_not_found' } });
     reportFailure(`${trackName}: ${msg('errContainerNotFound')}`);
     return;
   }
@@ -80,6 +103,7 @@ async function toggleTrackAction(trackName: string, action: TrackAction): Promis
   const button = await retryUntil(() => findActionButton(container, action), RETRY_ATTEMPTS, RETRY_DELAY_MS);
   if (button == null) {
     logError(`${action} button not found in "${trackName}" container`);
+    track({ name: 'shortcut_failed', params: { reason: 'button_not_found' } });
     reportFailure(`${trackName} ${action}: ${msg('errButtonNotFound')}`);
     return;
   }
@@ -88,6 +112,7 @@ async function toggleTrackAction(trackName: string, action: TrackAction): Promis
   button.click();
   log(`${trackName} ${action} toggled`);
   showActionToast(trackName, action, state);
+  track({ name: 'shortcut_used', params: { action, track: trackName } });
   // A successful toggle is the only signal that the extension delivered value,
   // so it is what (eventually) earns the review ask. The card renders it, so it
   // has to be told the count moved.
@@ -135,5 +160,6 @@ export default defineContentScript({
     log('Extension loaded, shortcuts active');
 
     surfaceCheatSheet();
+    void reportPlayerDetected();
   },
 });

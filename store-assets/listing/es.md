@@ -42,7 +42,7 @@ INTELIGENTE Y SEGURA
 
 PRIVADA POR DISEÑO
 
-No se recolecta ningún dato, nunca. La extensión hace cero solicitudes de red — corre enteramente en tu navegador, solo en el player de Moises, y clickea los mismos botones que clickearías vos.
+Ningún dato personal, nunca. La extensión corre solo en el player de Moises y clickea los mismos botones que clickearías vos. Envía estadísticas anónimas de uso (qué atajos funcionan o fallan, nunca tus canciones) para saber qué mejorar — un interruptor en el popup las apaga.
 
 REQUISITOS
 

@@ -1,8 +1,10 @@
 import { browser } from 'wxt/browser';
 
-import { DEFAULT_TRACK_COLOR, FEEDBACK_URL, TRACK_COLORS } from '@/lib/config';
+import { DEFAULT_TRACK_COLOR, FEEDBACK_URL, GA_API_SECRET, TRACK_COLORS } from '@/lib/config';
 import { collectTrackKeys } from '@/lib/shortcuts';
 import { msg } from '@/lib/i18n';
+import { isTelemetryEnabled, TELEMETRY_ENABLED_KEY } from '@/lib/telemetry';
+import { track } from '@/lib/telemetry/client';
 import { isPlayerUrl, PLAYER_URL } from '@/lib/urls';
 
 function getEl(id: string): HTMLElement {
@@ -83,6 +85,20 @@ function renderStatus(onPlayer: boolean): void {
   getEl('tracks').classList.add('dimmed');
 }
 
+async function renderTelemetryToggle(): Promise<void> {
+  if (GA_API_SECRET === '') {
+    return;
+  }
+  const toggle = getEl('telemetry-toggle') as HTMLInputElement;
+  getEl('telemetry-label').textContent = msg('popupTelemetry');
+  const stored = (await browser.storage.local.get(TELEMETRY_ENABLED_KEY))[TELEMETRY_ENABLED_KEY];
+  toggle.checked = isTelemetryEnabled(stored);
+  toggle.addEventListener('change', () => {
+    void browser.storage.local.set({ [TELEMETRY_ENABLED_KEY]: toggle.checked });
+  });
+  getEl('telemetry').hidden = false;
+}
+
 async function init(): Promise<void> {
   getEl('version').textContent = `v${browser.runtime.getManifest().version}`;
 
@@ -94,6 +110,8 @@ async function init(): Promise<void> {
 
   renderTracks();
   renderHint();
+  await renderTelemetryToggle();
+  track({ name: 'popup_opened', params: {} });
 
   // Tab URLs are only visible where we hold host permissions, which is exactly
   // the check we need: a readable moises URL means the extension runs there.
