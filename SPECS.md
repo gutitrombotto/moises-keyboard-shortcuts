@@ -9,7 +9,7 @@ Moises Keyboard Shortcuts is a B2C Chrome extension (Manifest V3) that adds keyb
 **Value proposition:**
 
 - **Zero friction**: no account, no setup. Install it, open a song, press a key — the toolbar popup is just a cheat-sheet (§7.1).
-- **Privacy-absolute**: no data collected, and the extension performs **zero network requests**. It is a content script that reads and clicks the page it runs on, nothing else.
+- **Privacy-first**: no personal data. The only network traffic is anonymous usage events to GA4 (§3.2), which the user can turn off from the popup.
 
 **Supported platform (v1.5):** Chrome desktop. The extension runs only on `studio.moises.ai` and `studio1.moises.ai`.
 
@@ -19,13 +19,13 @@ Moises Keyboard Shortcuts is a B2C Chrome extension (Manifest V3) that adds keyb
 
 ## 2. Tech Stack
 
-| Layer               | Choice                       | Rationale                                                                |
-| ------------------- | ---------------------------- | ------------------------------------------------------------------------ |
-| Extension framework | **WXT**                      | Best-maintained MV3 framework: manifest generation, HMR, store packaging |
-| Language            | **TypeScript (strict)**      | The DOM-detection contracts are the core of the product                  |
-| UI                  | **Popup (vanilla TS + CSS)** | A static cheat-sheet popup (§7); toasts and feedback link are in-page    |
-| Persistence         | **None**                     | The only stored byte is a `localStorage` feedback-link dismissal flag    |
-| Testing             | **Vitest + happy-dom**       | DOM finders are tested against saved replicas of the real player DOM     |
+| Layer               | Choice                       | Rationale                                                                                                                 |
+| ------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Extension framework | **WXT**                      | Best-maintained MV3 framework: manifest generation, HMR, store packaging                                                  |
+| Language            | **TypeScript (strict)**      | The DOM-detection contracts are the core of the product                                                                   |
+| UI                  | **Popup (vanilla TS + CSS)** | A static cheat-sheet popup (§7); toasts and feedback link are in-page                                                     |
+| Persistence         | **`storage` + localStorage** | `storage.local`: telemetry opt-out + random client id; `storage.session`: session id; localStorage: card and review flags |
+| Testing             | **Vitest + happy-dom**       | DOM finders are tested against saved replicas of the real player DOM                                                      |
 
 No React, Tailwind, or state library: a static cheat-sheet does not justify them. If interactive UI appears (e.g. a shortcut-configuration options page, see ROADMAP), it adopts Cartly's React stack.
 
@@ -80,7 +80,8 @@ moises-keyboard-shortcuts/
 - `host_permissions`: the same two origins — the extension's entire access surface.
 - `default_locale: en`; `name`/`description` localized via `public/_locales` (en, es).
 - `action`: opens the cheat-sheet popup (§7). No `permissions`. The popup's tab check rides on the host permissions (tab URLs are only readable where host access exists, which is exactly the "am I on the player" question).
-- `background`: a service worker whose only job is `runtime.setUninstallURL` — after an uninstall Chrome opens a Google Form in the user's UI language (en/es/pt, English fallback) with only the extension version prefilled. The extension itself sends nothing.
+- `permissions: ["storage"]`, for the telemetry opt-out and its random ids (§3.2). It triggers no install warning.
+- `background`: a service worker that sends the telemetry events (§3.2) and registers `runtime.setUninstallURL` — after an uninstall Chrome opens a Google Form in the user's UI language (en/es/pt, English fallback) with only the extension version prefilled. The extension itself sends nothing.
 
 ### 3.2 Iframe architecture (why `all_frames`)
 
@@ -91,6 +92,19 @@ Since late 2026 Moises also serves a **second player at `studio.moises.ai/play/<
 ### 3.3 Frame-inert guard
 
 With `all_frames`, the script also loads in the shell frame. Before acting on any shortcut, the handler checks `hasTrackControls()` (a probe for any mute class in `ACTION_CLASS_PATTERNS`) and stays inert in frames without track controls — otherwise every keypress on the shell would emit a false "track not found" toast (§9). The absence of controls means two different things depending on the frame, so the handler tells them apart by URL (`isPlayerSurface`): in the **shell** (`studio.moises.ai`, except `/play/<id>`) it is expected and stays silent; on a **player** (`studio1.moises.ai`, or the shell at `/play/<id>`) it means the player is no longer recognized, and that is reported once per page load — but only after a probe long enough to outlive the player's mount, so a keypress in the first seconds never cries broken. Verified live on the 2026 player: the two hosts are same-site, so the iframe shares the shell's process and the hostname is the only available discriminator.
+
+### 3.2 Telemetry
+
+Anonymous usage events go to a GA4 property (account "Moises Keyboard Shortcuts", gutitrombotto@gmail.com) through the Measurement Protocol, sent only by the background service worker. The content script and popup hand events over with `runtime.sendMessage`.
+
+| Event             | Params                                                                                   | When                                 |
+| ----------------- | ---------------------------------------------------------------------------------------- | ------------------------------------ |
+| `shortcut_used`   | `action`, `track` (canonical stem)                                                       | a toggle succeeded                   |
+| `shortcut_failed` | `reason`: `track_not_found` / `container_not_found` / `button_not_found` / `no_controls` | a shortcut could not act             |
+| `player_detected` | `player`: `iframe` / `play`                                                              | once per load, where controls appear |
+| `popup_opened`    | —                                                                                        | the toolbar popup opened             |
+
+Every event also carries `app_version`, `ui_language`, a per-browser-session `session_id` and a random `client_id` kept in `storage.local`. Never a song, URL or label read from the page. Opt-out: the popup switch writes `telemetryEnabled: false`; only an explicit `false` disables it. An empty `GA_API_SECRET` disables telemetry and hides the switch.
 
 ## 4. DOM Detection Engine
 
@@ -150,7 +164,7 @@ Clicking the toolbar icon opens a 320 px static popup (vanilla TS, no framework)
 - **Header**: logo, name, version (from the manifest).
 - **Contextual status**: green "active on this player" when the focused tab's URL matches a player origin (`lib/urls`), gray "waiting" with an open-the-player link otherwise (cheat-sheet dimmed). The check needs no extra permissions (§3.1).
 - **Cheat-sheet**: one row per track, rendered from the real `SHORTCUTS` — keycap (displayed uppercase), track color dot (`TRACK_COLORS`, gray fallback), and the `⇧+key` solo variant. Config-only track additions appear automatically.
-- **Input-safety hint** and a footer with the feedback link (`FEEDBACK_URL`) plus the "0 data · 0 requests" microcopy.
+- **Input-safety hint** and a footer with the feedback link (`FEEDBACK_URL`) plus the "Anonymous stats only" microcopy and the telemetry opt-out switch (§3.2).
 - All popup copy is localized via `_locales` (§8).
 
 ### 7.2 In-page surfaces (player frame)

@@ -40,7 +40,7 @@
     "description": "Footer link to the feedback form."
   },
   "popupPrivacy": {
-    "message": "0 datos · 0 requests",
+    "message": "Solo estadísticas anónimas",
     "description": "Footer privacy microcopy."
   },
   "errTrackNotFound": {
@@ -118,5 +118,8 @@
   "cheatsheetReopen": {
     "message": "Volver a mostrar los atajos de teclado",
     "description": "Nombre accesible del botón chico que queda en el reproductor tras minimizar la placa; al hacer clic, la placa vuelve."
+  },
+  "popupTelemetry": {
+    "message": "Estadísticas anónimas de uso"
   }
 }

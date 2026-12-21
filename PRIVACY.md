@@ -1,12 +1,12 @@
 # Privacy Policy — Moises Keyboard Shortcuts
 
-**Effective date: December 20, 2026**
+**Effective date: December 21, 2026**
 
 _La versión en español está debajo. / Spanish version below._
 
 ## English
 
-Moises Keyboard Shortcuts is built on one principle: **it collects nothing, and it sends nothing.**
+Moises Keyboard Shortcuts collects **no personal data**. It sends anonymous usage statistics, and you can turn them off.
 
 ### What the extension does
 
@@ -14,11 +14,13 @@ The extension runs a script only on `studio.moises.ai` and `studio1.moises.ai` (
 
 ### Data collection
 
-**None.** No analytics, no cookies, no trackers, no accounts, no third-party services. We do not know who installed the extension, what songs you play, or which keys you press.
+**No personal data.** No cookies, no accounts, no ads. To learn what to improve, the extension sends **anonymous usage statistics** to Google Analytics: which shortcut you used (for example "mute Vocals"), why one failed, which Moises player was detected and that the popup was opened, together with the extension version, your browser's language, a random identifier created on install and a session identifier. It never sends your songs, the pages you visit, or anything that identifies you.
+
+You can turn this off at any time with the **"Anonymous usage stats"** switch in the extension's popup. Once off, nothing is sent.
 
 ### Network requests
 
-The extension makes **zero network requests**. There is no server, and nothing to send to one.
+The only requests the extension makes are the anonymous statistics above, sent to Google Analytics (`www.google-analytics.com`), and only while the switch is on.
 
 One thing produces network activity you could reasonably attribute to us, so we say it out loud: the player shows a small, dismissible **"Shortcuts feedback" link** that opens a Google Form in a new tab — only if you click it. Nothing is sent until you click, and the form itself is a standard Google Form governed by Google's privacy policy. Dismissing the link stores a single flag in your browser's `localStorage` so it stays hidden; that flag never leaves your device.
 
@@ -26,11 +28,11 @@ If you uninstall the extension, Chrome opens a short, optional survey (a Google 
 
 ### Permissions
 
-The extension requests host access to `studio.moises.ai` and `studio1.moises.ai` solely to inject the shortcut script into the player (the player itself lives in an iframe on the second domain — that is the only reason there are two). It cannot read or act on any other website.
+The extension requests host access to `studio.moises.ai` and `studio1.moises.ai` solely to inject the shortcut script into the player (the player itself lives in an iframe on the second domain — that is the only reason there are two). It cannot read or act on any other website. It also uses Chrome's `storage` permission to remember your statistics choice and the random identifier.
 
 ### Uninstalling
 
-Removing the extension deletes everything it ever stored (the single dismissal flag), per Chrome's standard behavior.
+Removing the extension deletes everything it stored on your device, per Chrome's standard behavior.
 
 ### Contact
 
@@ -42,7 +44,7 @@ Changes to this policy will be published on this page with an updated effective 
 
 ## Español
 
-Moises Keyboard Shortcuts está construida sobre un principio: **no recolecta nada y no envía nada.**
+Moises Keyboard Shortcuts **no recolecta datos personales**. Envía estadísticas anónimas de uso, y podés apagarlas.
 
 ### Qué hace la extensión
 
@@ -50,11 +52,13 @@ La extensión ejecuta un script únicamente en `studio.moises.ai` y `studio1.moi
 
 ### Recolección de datos
 
-**Ninguna.** Sin analytics, sin cookies, sin trackers, sin cuentas, sin servicios de terceros. No sabemos quién instaló la extensión, qué canciones escuchás ni qué teclas apretás.
+**Ningún dato personal.** Sin cookies, sin cuentas, sin publicidad. Para saber qué mejorar, la extensión envía **estadísticas anónimas de uso** a Google Analytics: qué atajo usaste (por ejemplo "mute Vocals"), por qué falló uno, qué player de Moises detectó y que se abrió el popup, junto con la versión de la extensión, el idioma de tu navegador, un identificador aleatorio creado al instalarla y un identificador de sesión. Nunca envía tus canciones, las páginas que visitás ni nada que te identifique.
+
+Podés apagarlas cuando quieras con el interruptor **"Estadísticas anónimas de uso"** del popup de la extensión. Apagado, no se envía nada.
 
 ### Solicitudes de red
 
-La extensión hace **cero solicitudes de red**. No hay servidor, ni nada que enviarle.
+Las únicas solicitudes que hace la extensión son las estadísticas anónimas de arriba, enviadas a Google Analytics (`www.google-analytics.com`), y solo mientras el interruptor esté encendido.
 
 Hay una cosa que genera actividad de red que razonablemente podrías atribuirnos, así que preferimos decirla: el player muestra un link chico y descartable de **"Shortcuts feedback"** que abre un formulario de Google en una pestaña nueva — solo si lo clickeás. No se envía nada hasta que hacés clic, y el formulario es un Google Form estándar regido por la política de privacidad de Google. Descartar el link guarda un único flag en el `localStorage` de tu navegador para que no vuelva a aparecer; ese flag nunca sale de tu dispositivo.
 
@@ -62,11 +66,11 @@ Si desinstalás la extensión, Chrome abre una encuesta corta y opcional (un Goo
 
 ### Permisos
 
-La extensión pide acceso a `studio.moises.ai` y `studio1.moises.ai` únicamente para inyectar el script de atajos en el player (el player vive en un iframe del segundo dominio — esa es la única razón de que sean dos). No puede leer ni operar sobre ningún otro sitio.
+La extensión pide acceso a `studio.moises.ai` y `studio1.moises.ai` únicamente para inyectar el script de atajos en el player (el player vive en un iframe del segundo dominio — esa es la única razón de que sean dos). No puede leer ni operar sobre ningún otro sitio. También usa el permiso `storage` de Chrome para recordar tu elección sobre las estadísticas y el identificador aleatorio.
 
 ### Desinstalación
 
-Eliminar la extensión borra todo lo que alguna vez guardó (el único flag de descarte), según el comportamiento estándar de Chrome.
+Eliminar la extensión borra todo lo que guardó en tu dispositivo, según el comportamiento estándar de Chrome.
 
 ### Contacto
 

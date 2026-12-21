@@ -40,7 +40,7 @@
     "description": "Footer link to the feedback form."
   },
   "popupPrivacy": {
-    "message": "0 dados · 0 pedidos",
+    "message": "Apenas estatísticas anónimas",
     "description": "Footer privacy microcopy."
   },
   "errTrackNotFound": {
@@ -118,5 +118,8 @@
   "cheatsheetReopen": {
     "message": "Voltar a mostrar os atalhos de teclado",
     "description": "Nome acessível do botão pequeno que fica no leitor depois de minimizar o cartão; ao clicar, o cartão volta."
+  },
+  "popupTelemetry": {
+    "message": "Estatísticas anónimas de utilização"
   }
 }
