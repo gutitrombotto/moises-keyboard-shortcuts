@@ -45,6 +45,7 @@ moises-keyboard-shortcuts/
 │   └── _locales/{en,es}/messages.json
 ├── src/
 │   ├── entrypoints/
+│   │   ├── background.ts            # registers the uninstall survey URL
 │   │   ├── content.ts               # keydown orchestration; composes lib modules
 │   │   └── popup/                   # §7 cheat-sheet popup (index.html + main.ts + style.css)
 │   └── lib/
@@ -52,6 +53,7 @@ moises-keyboard-shortcuts/
 │       ├── keyboard/index.ts        # §5: shortcut resolution + input safety (pure)
 │       ├── dom-finder/index.ts      # §4: track/button detection, toggle state, frame guard
 │       ├── urls/index.ts            # player-origin matching for the popup status
+│       ├── uninstall-survey/index.ts # survey URL per UI language, version prefilled
 │       ├── retry/index.ts           # retryUntil helper
 │       ├── debounce/index.ts        # per-key trigger gate
 │       ├── toast/index.ts           # §7 in-page notifications
@@ -77,7 +79,8 @@ moises-keyboard-shortcuts/
 - `content_scripts`: one script, `matches: ["https://studio.moises.ai/*", "https://studio1.moises.ai/*"]`, `run_at: document_idle`, `all_frames: true`.
 - `host_permissions`: the same two origins — the extension's entire access surface.
 - `default_locale: en`; `name`/`description` localized via `public/_locales` (en, es).
-- `action`: opens the cheat-sheet popup (§7). No `permissions`, no background service worker — the popup's tab check rides on the host permissions (tab URLs are only readable where host access exists, which is exactly the "am I on the player" question).
+- `action`: opens the cheat-sheet popup (§7). No `permissions`. The popup's tab check rides on the host permissions (tab URLs are only readable where host access exists, which is exactly the "am I on the player" question).
+- `background`: a service worker whose only job is `runtime.setUninstallURL` — after an uninstall Chrome opens a Google Form in the user's UI language (en/es/pt, English fallback) with only the extension version prefilled. The extension itself sends nothing.
 
 ### 3.2 Iframe architecture (why `all_frames`)
 
