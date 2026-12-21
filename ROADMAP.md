@@ -114,11 +114,6 @@ leaves no trace, so the next reading is data instead of inference.
 - **M10.5 — Make `'unknown'` visible**, and add fixtures: a 5+ stem player and one with the mute
   class renamed, so the loud paths are covered (CODESTYLE §Testing — save the real page first).
 
-**Explicitly not in M10: telemetry.** It is the tempting answer and the wrong one here — it changes
-the privacy declaration, drags the item back through CWS review, and at this volume (~89 weekly
-users) a working report channel yields more signal than an event funnel. M10 lets the user _tell_
-you what broke; it does not watch them.
-
 **Done when:** a player with unknown labels or unknown stems produces a message that names what it
 found; a player with no recognizable controls says so instead of going quiet; and either state is
 one click from the feedback form with the context already attached.
