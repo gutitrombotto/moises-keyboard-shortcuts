@@ -120,4 +120,4 @@ export const UNINSTALL_SURVEYS: Readonly<Record<'en' | 'es' | 'pt', UninstallSur
 // The secret ships inside the extension; GA4 treats it as a spam guard, not a
 // credential.
 export const GA_MEASUREMENT_ID = 'G-ZNJ2LECP1C';
-export const GA_API_SECRET: string = '';
+export const GA_API_SECRET: string = '5KuIC2K3Q-SOBA8GQ815cA';
