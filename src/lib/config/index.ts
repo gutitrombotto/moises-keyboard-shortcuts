@@ -91,3 +91,26 @@ export const REVIEW_URL: string =
 // catch the intent window, high enough that the user has felt the value first.
 // Five produced zero ratings over 2.5 months of v1.7.0–v1.8.0.
 export const REVIEW_PROMPT_AFTER = 3;
+
+// Google Forms opened by Chrome after an uninstall, one per listing language.
+// versionEntry is the form field prefilled with the extension version; it is
+// the form's own field id, so it changes only if the question is recreated.
+export interface UninstallSurvey {
+  url: string;
+  versionEntry: string;
+}
+
+export const UNINSTALL_SURVEYS: Readonly<Record<'en' | 'es' | 'pt', UninstallSurvey>> = {
+  en: {
+    url: 'https://docs.google.com/forms/d/e/1FAIpQLSehlJBdGLfcSjZ7r_OpLRH6_swyGJ7T6QO5Acu7G14Enm7vSQ/viewform',
+    versionEntry: 'entry.606881381',
+  },
+  es: {
+    url: 'https://docs.google.com/forms/d/e/1FAIpQLSc0SIdP8bzpZPgxhMoA5ZdVj9MjFclbUVF5suKUy809D8VOyw/viewform',
+    versionEntry: 'entry.346392919',
+  },
+  pt: {
+    url: 'https://docs.google.com/forms/d/e/1FAIpQLSe_zHru9dDKpdc575hBNix_zcNqGfNwZbLUSUEDQ0ECmesMWQ/viewform',
+    versionEntry: 'entry.953542076',
+  },
+};

@@ -1,6 +1,6 @@
 # Privacy Policy — Moises Keyboard Shortcuts
 
-**Effective date: August 17, 2026**
+**Effective date: December 20, 2026**
 
 _La versión en español está debajo. / Spanish version below._
 
@@ -21,6 +21,8 @@ The extension runs a script only on `studio.moises.ai` and `studio1.moises.ai` (
 The extension makes **zero network requests**. There is no server, and nothing to send to one.
 
 One thing produces network activity you could reasonably attribute to us, so we say it out loud: the player shows a small, dismissible **"Shortcuts feedback" link** that opens a Google Form in a new tab — only if you click it. Nothing is sent until you click, and the form itself is a standard Google Form governed by Google's privacy policy. Dismissing the link stores a single flag in your browser's `localStorage` so it stays hidden; that flag never leaves your device.
+
+If you uninstall the extension, Chrome opens a short, optional survey (a Google Form) asking why. Its address carries only the extension's version number, so we can tell which release you were on; it says nothing about you. Answering is up to you.
 
 ### Permissions
 
@@ -55,6 +57,8 @@ La extensión ejecuta un script únicamente en `studio.moises.ai` y `studio1.moi
 La extensión hace **cero solicitudes de red**. No hay servidor, ni nada que enviarle.
 
 Hay una cosa que genera actividad de red que razonablemente podrías atribuirnos, así que preferimos decirla: el player muestra un link chico y descartable de **"Shortcuts feedback"** que abre un formulario de Google en una pestaña nueva — solo si lo clickeás. No se envía nada hasta que hacés clic, y el formulario es un Google Form estándar regido por la política de privacidad de Google. Descartar el link guarda un único flag en el `localStorage` de tu navegador para que no vuelva a aparecer; ese flag nunca sale de tu dispositivo.
+
+Si desinstalás la extensión, Chrome abre una encuesta corta y opcional (un Google Form) que pregunta por qué. Su dirección lleva solo el número de versión de la extensión, para saber qué versión tenías; no dice nada sobre vos. Responderla es decisión tuya.
 
 ### Permisos
 
