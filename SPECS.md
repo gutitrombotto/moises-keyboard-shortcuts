@@ -15,7 +15,7 @@ Moises Keyboard Shortcuts is a B2C Chrome extension (Manifest V3) that adds keyb
 
 **Repository:** public (MIT), `github.com/gutitrombotto/moises-keyboard-shortcuts`. Workflow: **PR-based with `main`** — CI (lint + typecheck + test + build) must pass before merge. Details in `CODESTYLE.md` §Git.
 
-**Published:** Chrome Web Store item `oednmjhdohclojfahpjabgjmmegojbef`, account gutitrombotto@gmail.com. Store operations are specified in `.claude/skills/store-check/SKILL.md`; listing sources of truth live in `store-assets/`.
+**Published:** Chrome Web Store item `oednmjhdohclojfahpjabgjmmegojbef`, account gutitrombotto@gmail.com. Store operations run through `content:store-check`, configured by the workspace root (`../.claude/project.yaml`); listing sources of truth live in `store-assets/`.
 
 ## 2. Tech Stack
 
@@ -38,8 +38,6 @@ moises-keyboard-shortcuts/
 ├── wxt.config.ts                    # manifest per §3.1
 ├── package.json / tsconfig.json / .prettierrc / eslint.config.js
 ├── .github/workflows/ci.yml         # lint + typecheck + test + build
-├── .mcp.json                        # cws-browser MCP server for store operations
-├── .claude/skills/store-check/      # CWS audit & publish protocol
 ├── public/
 │   ├── icon/                        # 16/32/48/128 PNG
 │   └── _locales/{en,es}/messages.json

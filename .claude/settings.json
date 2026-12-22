@@ -1,0 +1,8 @@
+{
+  "enabledPlugins": {
+    "moises-shortcuts@moises-shortcuts-workspace": true
+  },
+  "permissions": {
+    "additionalDirectories": [".."]
+  }
+}
